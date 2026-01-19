@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="description"
+        content="O companheiro definitivo para sua jornada em Hyrule. Localização de santuários, missões, itens e um guia inteligente alimentado por IA.">
+    <meta name="keywords" content="Zelda, BotW, Breath of the Wild, Hyrule, Sheikah Plate, Guia, Santuários, Korok">
+    <meta property="og:title" content="Guia Sheikah - BotW Companion">
+    <meta property="og:description" content="Explore Hyrule com o poder da Pedra Guia restaurada.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0c0f14">
+    <title>Guia Sheikah | Companheiro BotW</title>
+    <link rel="icon" href="https://fav.farm/👁️" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+        :root {
+            --sheikah-blue: #00d4ff;
+            --sheikah-glow: rgba(0, 212, 255, 0.4);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0c0f14;
+            color: #e2e8f0;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+            overflow: hidden;
+        }
+
+        /* Premium Background Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255, 255, 255, 0.01) 1px, rgba(255, 255, 255, 0.01) 2px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .sheikah-blue {
+            color: var(--sheikah-blue);
+        }
+
+        .sheikah-bg {
+            background: rgba(12, 19, 29, 0.9);
+        }
+
+        .sheikah-glow {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .sheikah-glow:hover {
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.25);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(0, 212, 255, 0.2);
+            border-radius: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 212, 255, 0.5);
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .scan-line {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 212, 255, 0.03), transparent);
+            position: absolute;
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Leaflet Customs */
+        .leaflet-container {
+            background: #0c0f14 !important;
+            border-radius: 1.5rem;
+        }
+
+        .sheikah-popup .leaflet-popup-content-wrapper {
+            background: rgba(12, 19, 29, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 1rem;
+            color: #e2e8f0;
+            padding: 0;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .sheikah-popup .leaflet-popup-content {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .sheikah-popup .leaflet-popup-tip {
+            background: rgba(12, 19, 29, 0.95);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .leaflet-div-icon {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        .custom-div-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Responsive UI fixes */
+        @media screen and (max-width: 768px) {
+
+            input,
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+
+
+    <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
